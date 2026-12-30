@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>MP3 无损分段 · THERE THERE</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101918;color:#f1f5ed;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0}
+main{max-width:660px;margin:7vh auto 0;padding:0 5vw 30px;box-sizing:content-box}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #31463d}
+header strong{font:700 17px monospace;letter-spacing:2px;color:#c0f47d}
+h1{font-size:clamp(28px,6vw,39px);margin:26px 0 0}
+p{color:#c3d2cc;margin-top:7px}small{color:#a3b4ad}b{color:#c0f47d}
+section{padding:27px;background:#192622;border:1px dashed #527568;border-radius:16px;text-align:center}
+button{font:inherit;color:#101918;background:#c0f47d;border:none;border-radius:8px;padding:12px 28px;font-weight:650;cursor:pointer}
+button:disabled{opacity:.5}section small{display:block;margin-top:10px}li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #31463d}
+a{color:#c7ef98;text-decoration:none;border:1px solid #4a6d51;border-radius:6px;padding:6px 16px;font-size:15px}
+a.saved{color:#b5c7bb;border-color:#41504b}
+ol{padding:0} #info{overflow-wrap:anywhere;margin-top:20px;color:#c0f47d}
+#info:empty,ol:empty{display:none}#help{font-size:14px;margin-top:24px;color:#aebeb8}
+</style>
+</head>
+<body><main>
+<header><strong>THERE THERE</strong><small>离线工具</small></header>
+<h1>MP3 无损分段</h1>
+<p>选择原始 MP3，逐个保存下方的分段。把所有分段一起发回聊天，就能按顺序还原整份录音，不用找每首歌的起止时间。</p>
+<section id="drag"><input id="f" type="file" hidden accept=".mp3,audio/mpeg"><button id="start">选择原始 MP3</button><small>本机运行，音频不会上传到任何网站</small></section>
+<div id="info" role="status"></div><ol id="items"></ol>
+<div id="help">每段最多约 30 MiB。仅按文件大小分段，保留原始音质、声道和所有字节。分段数量与曲目数量无关。</div>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+let urls=[];
+function release(){for(let id of urls)URL.revokeObjectURL(id);urls=[];$('items').replaceChildren()}
+function mpeg(data,index){
+ if(index<0||index+4>data.length||data[index]!==255||(data[index+1]&224)!==224)return 0;
+ const ver=(data[index+1]>>3)&3,layer=(data[index+1]>>1)&3,br=data[index+2]>>4,sr=(data[index+2]>>2)&3,pad=(data[index+2]>>1)&1;
+ if(ver===1||layer!==1||br===0||br===15||sr===3)return 0;
+ const rate=[44100,48000,32000][sr]/(ver===3?1:ver===2?2:4),bit=(ver===3?[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160])[br];
+ return Math.floor((ver===3?144000:72000)*bit/rate)+pad
+}
+async function align(file,target){
+ const s=Math.max(0,target-8192),chunk=new Uint8Array(await file.slice(s,target+16384).arrayBuffer());
+ let best=-1;
+ for(let d=0;d<8192&&best<0;d++){
+   for(let k of [target-s+d,target-s-d]){let a=mpeg(chunk,k);if(!a)continue;let b=mpeg(chunk,k+a);if(b&&mpeg(chunk,k+a+b)){best=k;break}}
+ }
+ return best<0?target:s+best;
+}
+const mb=bytes=>(bytes/1048576).toFixed(2)+' MiB';
+async function split(f){
+ if(!f||$('start').disabled)return;
+ release();$('start').disabled=true;
+ try{
+   if(!f.size||!f.name.toLowerCase().endsWith('.mp3'))throw Error('请选择有效的 MP3 文件。');
+   $('info').textContent='正在定位分段位置…';
+   const max=30*1024*1024-16384,n=Math.ceil(f.size/max),pos=[0];
+   for(let j=1;j<n;j++)pos.push(await align(f,Math.round(f.size*j/n)));
+   pos.push(f.size);
+   if(n===1){$('info').textContent='这份录音只有 '+mb(f.size)+'，可直接在聊天中上传原文件。';return}
+   $('info').textContent=f.name+'　'+mb(f.size)+'　共 '+n+' 段';
+   for(let j=0;j<n;j++){
+     const item=f.slice(pos[j],pos[j+1],'audio/mpeg'),url=URL.createObjectURL(item),li=document.createElement('li'),txt=document.createElement('div'),a=document.createElement('a');
+     urls.push(url);a.href=url;a.download='BassPart_'+String(j+1).padStart(3,'0')+'_of_'+String(n).padStart(3,'0')+'.mp3';
+     txt.textContent='第 '+(j+1)+' 段　'+mb(item.size);a.textContent='保存';a.onclick=()=>{a.className='saved';a.textContent='再次保存'};
+     li.append(txt,a);$('items').append(li)
+   }
+ }catch(e){$('info').textContent=e.message}
+ finally{$('start').disabled=false;$('f').value=''}
+}
+$('start').onclick=()=>$('f').click();$('f').onchange=()=>split($('f').files[0]);$('drag').ondragover=e=>e.preventDefault();$('drag').ondrop=e=>{e.preventDefault();split(e.dataTransfer.files[0])};
+window.addEventListener('unload',release);
+</script>
+</body>
+</html>

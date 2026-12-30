@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THERE THERE · 贝斯谱练习室</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#101918;color:#f1f5ed;font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+main{margin:0 auto;width:min(760px,91%);padding:6vh 0 35px}header,li,.spread{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{padding-bottom:24px;border-bottom:1px solid #394641;font-weight:750;letter-spacing:1px}
+.dim,small{color:#afbeb7} small{font-size:13px;font-weight:400;letter-spacing:0}
+.logo{display:flex;align-items:center;gap:12px;font-family:monospace;font-size:17px}
+b{color:#c0f47d}h1{font-size:clamp(28px,5vw,43px);line-height:1.24;margin:32px 0 12px;letter-spacing:-.8px}p{margin:8px 0 16px}
+.box{padding:28px;border:1px dashed #617869;border-radius:16px;background:#192622;margin:27px 0 20px;text-align:center}
+.box.hover{border-color:#c0f47d;background:#273a31}
+button{background:#c0f47d;color:#101918;border:0;font:inherit;font-weight:650;border-radius:9px;padding:12px 30px;cursor:pointer;min-width:200px}
+button:hover{background:#d2ffa0}button:disabled{opacity:.7;cursor:wait} .box small{display:block;margin-top:12px}
+h2{font-size:17px;letter-spacing:.5px;margin:27px 0 10px}ol{list-style:none; padding:0;margin:0}
+li{min-height:43px;padding:8px 2px;border-bottom:1px solid #30413b;justify-content:flex-start;font-size:15px}
+.num{color:#a5b4ad;font:13px monospace;letter-spacing:1px;min-width:27px}
+#progress{accent-color:#bef07c;width:100%;margin:14px 0 0}#message{color:#dcf8b0;overflow-wrap:anywhere}
+#message.error{color:#ffbba7} #files li{color:#cff490;overflow-wrap:anywhere}#files small{margin-left:auto;white-space:nowrap}
+footer{padding-top:24px;text-align:center}svg{display:block;width:34px}#message:empty,#files:empty{display:none}
+@media(max-width:500px){main{padding-top:24px}header{padding-bottom:16px}.box{padding:23px 15px}.logo{font-size:14px;gap:7px}p{font-size:15px}}
+[hidden]{display:none!important}
+button{font-size:16px} p{line-height:1.72}.lead{max-width:630px}
+.box{margin-bottom:13px} .box small{line-height:1.55}
+#files li{font-size:14px;background:#15231f;border-radius:8px;padding:9px 12px;margin:6px 0;border:0}
+details{margin:14px 0 10px;border-radius:10px;border:1px solid #32443d}
+summary{color:#d5ded8;cursor:pointer;font-size:14px;padding:12px 16px}
+.in{padding:0 16px 15px} .ctrl{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 16px}
+label{font-size:14px;color:#bccbc2;flex:auto}select,input[type=text]{display:block;color:#f1f6f2;background:#0e1815;border:1px solid #46584e;border-radius:8px;padding:9px 10px;font:inherit;width:100%;margin-top:6px}
+input[type=checkbox]{accent-color:#c0f47d;margin-right:7px}
+button.subtle,a{display:inline-block;text-decoration:none;color:#c0f47d;background:transparent;font-weight:500;padding:5px 10px;font-size:14px;min-width:auto;border:1px solid #446044;border-radius:7px;text-align:center}
+button.subtle:hover,a:hover{background:#2c3f32} a.primary{background:#c0f47d;color:#0b1511;font-weight:600;padding:10px 18px}
+#job{padding:18px;background:#1a2c24;border:1px solid #365443;border-radius:12px;margin:24px 0 14px}
+#job strong{color:#c6f48e;font-size:17px}#job p{font-size:14px;margin:6px 0;color:#bed1c5}#job progress{width:100%;accent-color:#c0f47d;height:10px;margin-top:10px}
+#statePercent{font:17px monospace;color:#c4ef9e}
+#job.error{background:#362821;border-color:#6a4738}#job.error strong,#warning{color:#ffc599}
+#tracks li{min-height:49px;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.listTitle{display:flex;align-items:center;gap:10px;min-width:0}.song{display:block}.song small{display:block;color:#a7bbb2;font-size:12px}
+#tracks li.done{padding:14px 0}.actions{display:flex;gap:8px;align-items:center}
+#tracks .current{color:#c0f47d}#tracks .fail{color:#ffba9b;font-size:13px}
+#tracks .num{color:#6f9085}
+#extras{display:flex;align-items:center;justify-content:space-between;gap:13px;margin:20px 0;flex-wrap:wrap}
+#extras small{flex:1;min-width:180px}
+#player video,video{display:block;width:100%;border-radius:10px;background:#0d1515}#player{margin:20px 0}
+#player .spread{margin-bottom:10px}
+audio{display:block;width:100%;height:44px;margin:10px 0}
+#bounds .cut{display:flex;align-items:center;gap:10px;margin-top:6px}
+#bounds .cut label{flex:1;min-width:75px}#bounds .cut input{width:108px;margin:0;font:14px monospace;padding:8px 6px}#bounds .cut button{font-size:13px;padding:7px 10px}
+#bounds .cut label span{color:#7ea198;font:12px monospace}
+canvas{width:100%;height:88px;display:block;margin:8px 0}
+#rerun{margin-top:15px}
+.btm{display:flex;gap:8px 16px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.tip{font-size:13px;color:#afbeb7}
+#advanced small {display:block;margin:4px 0 9px}
+#fileActions{margin-top:10px}
+details[open]>summary{color:#c9f194}
+h2{margin:20px 0 13px}
+.thintitle{color:#c2d3ca;font-size:13px}
+@media(max-width:540px){#tracks li.done{display:block}.actions{margin:9px 0 0 38px}.box{margin-top:19px}.ctrl{gap:10px} .in{padding:0 12px 15px} #bounds .cut label{font-size:13px}#bounds .cut input{width:88px;font-size:13px}#bounds .cut button{padding:6px;font-size:12px}#job{padding:15px}#job strong{font-size:15px}.tip{line-height:1.6}.spread{gap:8px}.listTitle{gap:7px}}
+#practice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+fieldset{display:flex;gap:6px;align-items:center;margin:0;padding:0;border:0;min-width:0;flex-wrap:wrap}
+fieldset span{color:#a6bcb1;font-size:13px;margin-right:5px}
+#practice button{font-size:14px;min-width:42px;padding:5px 9px;font-weight:500;border-radius:7px;line-height:1.4}
+#practice button.chosen{background:#c0f47d;border-color:#c0f47d;color:#142014}
+#practice button[disabled]{opacity:.45;cursor:default}
+#loopMsg{font:13px/1.5 monospace;color:#c2d9ce;margin-top:10px;min-height:18px}
+@media(max-width:520px){#practice{gap:9px}#practice button{font-size:13px;padding:6px 9px}fieldset span{min-width:38px}}
+</style>
+<main>
+<header><div class="logo"><svg viewBox="0 0 34 27" fill="none" stroke="#bff37a" stroke-linecap="round" stroke-width="3.5"><path d="M3 11v5m7-11v17m7-20v23m7-17v11m7-9v7"/></svg>THERE THERE</div><small>贝斯谱练习室　/　07</small></header>
+<h1 id="heading">导入排练录音</h1>
+<p class="dim lead" id="intro">选择整份《THERE THERE PGM 贝斯.mp3》，保留原始左右声道。导入后自动识别分界，按下方顺序生成 7 个独立的跟弹视频。</p>
+<section class="box" id="drop">
+<input id="pick" hidden type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.aif,.aiff,.flac,.mp4" multiple>
+<button id="choose">选择原始音频</button>
+<small id="hint">可拖入完整录音　·　最大 1 GB</small>
+<progress id="progress" hidden max="1" value="0"></progress>
+<div id="message" role="status" aria-live="polite"></div>
+</section>
+<ol id="files"></ol>
+<button class="subtle" id="replace" hidden>更换录音</button>
+<div id="fileActions" hidden><button class="subtle" id="reuse">用已导入的录音开始制作</button></div>
+<section id="job" hidden aria-live="polite">
+<div class="spread"><strong id="phase"></strong><span id="statePercent"></span></div>
+<progress id="jp" max="100"></progress><p id="note"></p><div id="warning"></div></section>
+<div id="extras" hidden></div>
+<section id="player" hidden>
+<div class="spread"><span id="vidname"></span><button class="subtle" id="close">收起</button></div>
+<video controls playsinline preload="metadata" id="vid"></video>
+<div id="practice">
+ <fieldset aria-label="播放速度" id="speeds"><span>速度</span><button class="subtle" data-rate="0.5">0.5×</button><button class="subtle" data-rate="0.75">0.75×</button><button class="subtle" data-rate="0.9">0.9×</button><button class="subtle chosen" data-rate="1">原速</button></fieldset>
+ <fieldset aria-label="分段循环"><span>循环</span><button id="markA" class="subtle">起点 A</button><button id="markB" class="subtle" disabled>终点 B</button><button id="resetAB" class="subtle" disabled>清除</button></fieldset>
+</div>
+<div id="loopMsg" role="status"></div>
+</section>
+<details id="boundBox" hidden>
+<summary>核对分曲位置</summary>
+<div class="in">
+<small><span id="listenHint">点击“试听”会从切点前 3 秒播放。</span>分界可按“分:秒.百分秒”输入，第一首从开头开始，最后一首保留到录音结束。</small>
+<canvas width="1480" height="176" id="wave"></canvas>
+<audio id="aud" controls preload="metadata"></audio>
+<div id="bounds"></div>
+<button class="subtle" id="rerun">按修改后的分界重新生成</button>
+</div>
+</details>
+<details id="advanced">
+<summary>声道、调弦与分段设置</summary>
+<div class="in">
+<div class="ctrl">
+<label>贝斯来自
+<select id="mode">
+<option value="auto">自动识别</option>
+<option value="mix">完整混音，分离贝斯</option>
+<option value="left">左声道为独立贝斯</option>
+<option value="right">右声道为独立贝斯</option>
+<option value="stem">双声道独立贝斯</option>
+<option value="mix_left">左声道为完整混音</option>
+<option value="mix_right">右声道为完整混音</option>
+</select></label>
+<label>调弦（低 → 高）
+<select id="tuning"><option value="auto">按最低音自动选择</option>
+<option value="EADG">四弦 E A D G</option><option value="DADG">四弦 Drop D</option><option value="BEADG">五弦 B E A D G</option></select></label>
+<label>多个文件
+<select id="join"><option value="auto">七份按单曲，其他顺接</option><option value="concat">按选择顺序拼接</option><option value="raw">合并无损拆开的 MP3</option></select></label>
+</div>
+<small>默认优先四弦，遇到低于空弦音域的音会选用能弹出实音的调弦。音频保持原速。设置会在下一次制作时应用。</small>
+<button class="subtle" id="restart" hidden>用现有音频重新生成</button>
+</div>
+</details>
+<div class="spread"><h2>曲目顺序</h2><small>按截图从左到右</small></div>
+<ol id="tracks"></ol>
+<div class="btm"><button class="subtle" id="sample">查看版式示例</button><span class="tip">示例只含测试音，非曲目音频。</span></div>
+<p class="tip">上行显示当前乐句，下行提前显示下一句。绿色表示当前音，蓝色圆圈表示下一音，数字 0 表示空弦。橙点表示音高或起音需要听辨确认。谱面为自动识别的建议指法。</p>
+<footer><small>音频和导出结果保存在你的私有云工作区，建议及时下载保存。</small></footer>
+</main>
+<script>
+const $=q=>document.getElementById(q);
+const titles=['安多','THERE THERE – Stripped','THERE THERE – Green','两只老虎','THERE THERE – The Cry','THERE THERE – balahood','TELL 1025'];
+const short=['安多','Stripped','Green','两只老虎','The Cry','balahood','TELL 1025'];
+const clock=(d,precise=false)=>{let n=precise?Math.round(d*100):Math.floor(d)*100;return String(Math.floor(n/6000)).padStart(2,'0')+':'+String(Math.floor(n/100)%60).padStart(2,'0')+(precise?'.'+String(n%100).padStart(2,'0'):'')};
+const readClock=v=>{let a=v.trim().replace('：',':').split(':');return a.length===2?Number(a[0])*60+Number(a[1]):Number(a[0])};
+const chooser=$('choose'),drop=$('drop'),pick=$('pick'),msg=$('message'),pr=$('progress');
+const make=(kind,desc='',cls='')=>{const el=document.createElement(kind);el.textContent=desc;if(cls)el.className=cls;return el};
+const link=(label,url,cls='')=>{const a=make('a',label,cls);a.href=url;a.download='';return a};
+let lastKey=null, files=[], job=null, structure=null, inProgress=false, timer=null, sending=false, lastRows=null;
+const video=$('vid');
+let loopA=null,loopB=null,rate=1,raf=0;
+function syncControls(){
+ $('markA').classList.toggle('chosen',loopA!==null);
+ $('markB').classList.toggle('chosen',loopB!==null);
+ $('markB').disabled=loopA===null;$('resetAB').disabled=loopA===null;
+ $('loopMsg').textContent=loopA===null?'播放到要练习的位置，依次设置起点和终点。':loopB===null?'已设置起点 '+clock(loopA,true)+'，接着设置终点。':'正在循环 '+clock(loopA,true)+' — '+clock(loopB,true);
+ for(const btn of document.querySelectorAll('#speeds button'))btn.classList.toggle('chosen',Number(btn.dataset.rate)===rate)
+}
+for(const btn of document.querySelectorAll('#speeds button')){
+ btn.onclick=()=>{rate=Number(btn.dataset.rate);video.preservesPitch=true;video.playbackRate=rate;syncControls()}
+}
+video.addEventListener('loadedmetadata',()=>{video.preservesPitch=true;video.playbackRate=rate;syncControls()});
+video.addEventListener('ratechange',()=>{if(video.readyState>0){rate=video.playbackRate;syncControls()}});
+$('markA').onclick=()=>{loopA=video.currentTime;loopB=null;syncControls()};
+$('markB').onclick=()=>{
+ if(loopA===null||video.currentTime<loopA+.25){$('loopMsg').textContent='终点要比起点晚至少 0.25 秒。';return}
+ loopB=video.currentTime;video.currentTime=loopA;syncControls();video.play().catch(()=>{})
+};
+$('resetAB').onclick=()=>{loopA=loopB=null;syncControls()};
+function checkLoop(){
+ if(loopA!==null&&loopB!==null&&video.currentTime>=loopB&&!video.seeking)video.currentTime=loopA;
+ if(!video.paused&&!video.ended)raf=requestAnimationFrame(checkLoop);
+}
+video.addEventListener('play',()=>{cancelAnimationFrame(raf);checkLoop()});
+video.addEventListener('pause',()=>cancelAnimationFrame(raf));
+video.addEventListener('ended',()=>{if(loopA!==null&&loopB!==null){video.currentTime=loopA;video.play().catch(()=>{})}});
+function showVideo(url,name){
+ loopA=loopB=null;syncControls();
+ $('aud').pause();
+ $('player').hidden=false;$('vidname').textContent=name;$('vid').src=url;$('vid').play().catch(()=>{});$('player').scrollIntoView({behavior:'smooth',block:'center'})
+}
+$('close').onclick=()=>{$('vid').pause();$('vid').removeAttribute('src');$('vid').load();$('player').hidden=true};
+$('sample').onclick=()=>showVideo('/sample.mp4','测试音 · 跟弹画面示例');
+function listTracks(){
+ let key=JSON.stringify([job?.key,job?.index,job?.results?.length,job?.state,job?.errors?.length]);
+ if(lastRows===key)return;lastRows=key;
+ $('tracks').replaceChildren();
+ for(const [idx,title] of titles.entries()){
+  let i=idx+1,li=make('li'),group=make('div','','listTitle'),n=make('span',String(i).padStart(2,'0'),'num'),info=make('span',title,'song');group.append(n,info);li.append(group);
+  let r=job?.results?.find(r=>r.index===i),err=job?.errors?.find(e=>e.index===i);
+  if(r){
+    li.className='done';let base='/result/'+job.key+'/'+i;
+    let summary=[clock(r.check.seconds),r.tuning,r.speed?r.speed+' BPM':r.grid.confidence>=.27?Number(r.grid.bpm.toFixed(1))+' BPM':'时间刻度',r.notes+' 个音',r.review?'建议核对音源':''].filter(Boolean).join('  ·  ');
+    info.append(make('small',summary));let btn=make('button','播放','subtle');btn.onclick=()=>showVideo(base+'.mp4',title);
+    let a=make('div','','actions');a.append(btn,link('下载 MP4',base+'.mp4?download=1'),link('音符表',base+'.csv'));li.append(a)
+  }else if(err){info.append(make('small',err.reason,'fail'))}
+  else if(job?.index===i&&inProgress)li.append(make('small','制作中','current'));
+  $('tracks').append(li)
+ }
+}
+function showFiles(){
+ $('files').replaceChildren();
+ let visible=job?files.filter(f=>job.inputs.includes(f.id)):files;
+ for(const f of visible){let li=make('li');li.append(make('span','✓','num'),make('span',f.name),make('small',clock(f.duration)+'　'+f.channels+' 声道'));$('files').append(li)}
+ $('fileActions').hidden=!!job||!files.length||sending;
+}
+function showJob(){
+ $('job').hidden=!job;$('extras').hidden=true;$('restart').hidden=!(job&&!inProgress);$('rerun').disabled=inProgress;
+ if(!job)return;
+ let ready=job.state==='ready',index=job.index,count=job.results.length;
+ $('job').className=['error','partial'].includes(job.state)?'error':'';
+ $('phase').textContent=inProgress&&index?short[index-1]+' · '+job.phase:job.phase;
+ $('statePercent').textContent=ready?'7 / 7':inProgress?Number(job.percent).toFixed(0)+'%':count+' / 7';
+ $('jp').value=job.percent;$('jp').hidden=!inProgress;
+ $('note').textContent=inProgress?'已完成 '+count+' 首。整首视频会逐个出现在下方，混音分离可能需要较长时间。':ready?'已逐首检查视频和音频的时长与同步，可单独播放或下载。':'可以检查分曲位置或在下方设置中指定贝斯声道。';
+ $('heading').textContent=inProgress?'正在制作贝斯谱':ready?'七首跟弹视频':'核对录音与分曲';
+ $('intro').textContent=inProgress?'录音已收到。页面会自动显示进度。':'每首视频都保留录音原速和原有声道，画面为 1080p。';
+ drop.hidden=!!job&&!sending&&!msg.classList.contains('error')&&job.state!=='error'&&job.state!=='partial';$('restart').textContent='按以上设置重新制作';$('replace').hidden=!!inProgress||sending;
+ if(job.bundle){$('extras').hidden=false;$('extras').replaceChildren(link('下载全部视频 ZIP','/result/'+job.key+'/all.zip','primary'),make('small','含 7 个独立 MP4 和逐音对照表'))}
+ if(job.edition===2){
+   const back=make('a','打开校订版练习室','primary');back.href='/';
+   $('extras').replaceChildren(back,link('下载全部资料 ZIP','/result/'+job.key+'/all.zip'));
+   $('intro').textContent='当前为四弦校订版。已保留分曲视频、量化谱与可编辑文件。';
+   $('heading').textContent='录音与分曲设置';
+   $('note').textContent='重新制作会另建一份自动识别稿。请先下载校订版，方便随时使用。';
+   $('restart').textContent='另建自动识别稿';
+   $('rerun').textContent='按修改后的分界另建自动识别稿';
+ }
+}
+function drawWave(){
+ let s=structure;if(!s?.wave)return;
+ let c=$('wave'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#54776d';
+ for(let i=0;i<s.wave.length;i++){let a=s.wave[i]*h*.77;ctx.fillRect(i*w/s.wave.length,(h-a)/2,Math.ceil(w/s.wave.length),a)}
+ ctx.fillStyle='#c0f47d';for(const e of document.querySelectorAll('#bounds input'))ctx.fillRect(readClock(e.value)*w/s.duration-1,0,3,h);
+}
+function showStructure(){
+ const s=structure;const aud=$('aud');$('boundBox').hidden=!s?.cuts;
+ $('warning').textContent=s?.uncertain?'有些切点附近没有明显静音，建议试听分界。':'';
+ if(!s?.cuts)return;
+ aud.hidden=job.inputs.length!==1;$('listenHint').hidden=aud.hidden;
+ if(!aud.hidden)aud.src='/source/'+job.inputs[0];
+ $('bounds').replaceChildren();
+ s.cuts.slice(1,7).forEach((time,k)=>{
+   let row=make('div','','cut'),lab=make('label'),input=make('input'),btn=make('button','试听','subtle');
+   lab.append(make('span','0'+(k+2)+'　'),document.createTextNode(short[k+1]));input.type='text';input.value=clock(time,true);input.id='bound'+k;lab.htmlFor=input.id;
+   input.onchange=drawWave;btn.onclick=()=>{$('vid').pause();aud.currentTime=Math.max(0,readClock(input.value)-3);aud.play().catch(()=>{})};
+   row.append(lab,input);if(!aud.hidden)row.append(btn);$('bounds').append(row);
+ });
+ drawWave();
+}
+function follow(ms){
+ clearTimeout(timer);timer=setTimeout(()=>refresh().catch(()=>follow(7000)),ms)
+}
+async function refresh(){
+ const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)throw Error('暂时无法连接工作区。');
+ const s=await r.json();files=s.files;job=s.job;inProgress=job&&['queued','running'].includes(job.state);
+ if(job?.key!==lastKey){structure=null;lastKey=job?.key;$('boundBox').hidden=true;$('warning').textContent=''}
+ showFiles();showJob();listTracks();
+ if(job&&!structure){let res=await fetch('/api/structure');if(res.ok){let data=await res.json();if(data.duration){structure=data;showStructure()}}}
+ if(inProgress)follow(3000)
+}
+async function post(url,body){
+ let r;for(let k=0;k<4;k++){
+  try{r=await fetch(url,{method:'POST',headers:{'X-Tab-Import':'1','Content-Type':'application/octet-stream'},body});if(r.status<500)break}catch(e){if(k===3)throw Error('连接中断，请重新导入。')}
+  await new Promise(resolve=>setTimeout(resolve,600*(k+1)))
+ }
+ let d=await r.json().catch(()=>({error:'暂时无法写入，请稍后重试。'}));if(!r.ok||d.error)throw Error(d.error||'导入失败。');return d;
+}
+function errorBox(e){
+ msg.className='error';msg.textContent=e.message;drop.hidden=false;chooser.disabled=false;
+}
+async function startWork(ids,cuts){
+ if(inProgress)throw Error('正在导出当前录音。');
+ const payload={files:ids,mode:$('mode').value,tuning:$('tuning').value,join:$('join').value};
+ if(cuts)payload.cuts=cuts;
+ if(files.some(f=>ids.includes(f.id)&&/^BassPart_\d+_of_\d+\.mp3$/i.test(f.name)))payload.join='raw';
+ await post('/api/start',JSON.stringify(payload));await refresh();
+}
+$('replace').onclick=()=>{msg.textContent='';drop.hidden=false;chooser.textContent='选择新录音';pick.click()};
+$('reuse').onclick=()=>startWork(files.map(f=>f.id)).catch(errorBox);
+$('restart').onclick=()=>startWork(job.inputs).catch(errorBox);
+$('rerun').onclick=()=>{
+ let cuts=Array.from(document.querySelectorAll('#bounds input')).map(el=>readClock(el.value));
+ if(cuts.some((t,i)=>!Number.isFinite(t)||t<=0||t>=structure.duration||(i>0&&t-cuts[i-1]<.5))){
+  $('warning').textContent='请按时间顺序填写六个有效的分界。';$('job').scrollIntoView({behavior:'smooth'});return
+ }
+ $('aud').pause();startWork(job.inputs,cuts).catch(errorBox)
+};
+async function send(items){
+ if(!items.length||chooser.disabled)return;
+ if(items.some(f=>/^BassPart_/.test(f.name))){
+  const nums=items.map(f=>/^BassPart_([0-9]+)_of_([0-9]+)\.mp3$/i.exec(f.name));
+  if(nums.some(m=>!m||Number(m[2])!==items.length||Number(m[1])<1||Number(m[1])>items.length)||new Set(nums.map(m=>m[1])).size!==items.length){errorBox(Error('请一次选中同一份录音的全部分段。'));pick.value='';return}
+ }
+ let ids=[];sending=true;chooser.disabled=true;msg.className='';pr.hidden=false;chooser.textContent='正在导入…';
+ try{
+  if(items.every(f=>/^BassPart_\d+_of_\d+\.mp3$/i.test(f.name)))items.sort((a,b)=>a.name.localeCompare(b.name));
+  for(const f of items){
+   pr.value=0;msg.textContent=f.name+'　0%';let s=await post('/api/import',JSON.stringify({name:f.name,size:f.size}));
+   let pos=0;while(pos<f.size){const res=await post('/api/import/'+s.id+'/'+pos,f.slice(pos,pos+1048576));pos=res.offset;pr.value=pos/f.size;msg.textContent=f.name+'　'+Math.floor(pr.value*100)+'%'}ids.push(s.id)
+  }
+  msg.textContent='导入成功，正在分析。';chooser.textContent='导入其他音频';await refresh();await startWork(ids)
+ }catch(e){errorBox(e);chooser.textContent='重新选择'}
+ finally{sending=false;chooser.disabled=false;pr.hidden=true;pick.value='';refresh().catch(()=>{})}
+}
+chooser.onclick=()=>pick.click();pick.onchange=()=>send(Array.from(pick.files));
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('hover')};drop.ondragleave=()=>drop.classList.remove('hover');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('hover');send(Array.from(e.dataTransfer.files))};
+refresh().catch(e=>{errorBox(e);follow(4000)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!sending)refresh().catch(()=>follow(4000))})
+</script>
+</html>

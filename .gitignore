@@ -1,0 +1,11 @@
+work/
+outputs/
+models/
+local/
+__pycache__/
+*.pyc
+.venv/
+*.log
+
+output/
+tmp/

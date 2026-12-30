@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THERE THERE · 贝斯跟弹谱</title>
+<style>
+:root{color-scheme:dark;--base:#0b1519;--surface:#122329;--line:#2e4348;--tint:#c1f577;--blue:#6cd8cb;--paper:#edf5f2;--dim:#a0b6b7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--paper);font:15px/1.55 system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main{width:min(1460px,94%);margin:0 auto 44px}
+a,button,input,select{font:inherit;color:inherit}
+button,a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #395357;background:#101e23;border-radius:7px;cursor:pointer;padding:7px 12px;font-weight:500;font-size:14px;line-height:1.5;white-space:nowrap}
+button:hover,a:hover{color:white;background:#203237;border-color:#90acaa}
+a.main,.chosen,button[aria-pressed=true]{background:var(--tint);border-color:var(--tint);color:#0a1d19;font-weight:650}
+button:disabled{opacity:.45;pointer-events:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,nav,.row,.brand,.above,.downloads,.group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;padding:23px 0 21px;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:.9px;font-size:18px}
+svg{width:30px}
+.brand small{font-size:13px;letter-spacing:1px;color:var(--dim);font-weight:450;margin-left:5px}
+.layout{display:grid;grid-template-columns:minmax(234px,285px) minmax(0,1fr);gap:clamp(20px,3vw,50px);margin-top:24px}
+h1,h2,h3,p{margin:0}h2{font-size:14px;color:var(--dim);font-weight:500}
+.above{align-items:baseline;justify-content:space-between;margin-bottom:12px}
+h1{font-size:clamp(21px,2vw,30px);line-height:1.4}
+h1 small{font:600 15px/1.2 monospace;letter-spacing:1px;margin-right:15px;color:var(--tint)}
+#info{font:14px/1.45 monospace;color:#c6d9da;letter-spacing:.4px}
+nav{display:grid;gap:5px;margin:17px 0}
+.track{padding:12px 11px 12px 8px;text-align:left;white-space:normal;display:grid;grid-template-columns:31px 1fr 46px;gap:6px;align-items:baseline;border:1px solid transparent;justify-content:normal;background:transparent;color:var(--paper);border-radius:10px}
+.track[aria-current=true]{background:#1c302d;border-color:#466352;color:var(--tint)}
+.track .no{font:13px monospace;color:var(--dim);margin:auto;text-align:center;align-self:center}
+.track[aria-current=true] .no{color:var(--tint)}
+.track .title{font-size:16px;font-weight:650}
+.track small{grid-column:2/4;color:var(--dim);font-size:12.5px;font-weight:400}
+.track .dur{font:13px monospace;color:#acbfbe;text-align:right}
+.guide{border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--dim);line-height:1.85}
+.guide p+p{margin-top:7px}.guide b{color:var(--paper);font-weight:540}
+video{display:block;width:100%;max-height:68vh;background:#060d10;aspect-ratio:16/9;border-radius:11px;border:1px solid #24393d}
+.note{color:var(--dim);font-size:13px;margin-top:10px;min-height:22px}
+.row{margin-top:15px;justify-content:space-between;gap:10px 16px}
+.group{gap:6px;align-items:center}
+.group .label,.row>label{font-size:13px;color:var(--dim);padding-right:2px}
+select,input{border:1px solid #395357;padding:8px;background:#101e23;color:var(--paper);border-radius:7px;font-size:14px;min-height:37px;max-width:100%}
+input{width:70px;font-family:monospace;font-size:15px}
+#parts{flex:1;min-width:210px}
+#goto{border:0;color:var(--blue);padding:8px 0;background:transparent}
+.downloads{gap:8px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.downloads span{font-size:13px;color:var(--dim);margin-right:5px}
+.downloads a{font-size:13px}
+#problem{color:#ffd091}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:12px;color:var(--dim);display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer a{font-size:12px;padding:5px 8px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+ main{width:94%}.layout{display:flex;flex-direction:column;gap:16px;margin-top:15px}nav{display:flex;flex-wrap:nowrap;overflow:auto;margin:0;gap:4px;padding-bottom:4px;scrollbar-width:thin}
+ .track{display:flex;flex:none;gap:8px;padding:8px 11px;border-color:var(--line)}.track small,.track .dur,h2,.guide{display:none}.track .title{font-size:14px}
+ .above{margin-bottom:9px}.brand small{display:none}header{padding:14px 0}.row{margin-top:11px}
+}
+@media(max-width:620px){
+ header{gap:10px}.brand{font-size:15px}header a{font-size:12px;padding:5px 8px}header .group{gap:5px}
+ #info{font-size:12px}.above{gap:3px 10px}h1{font-size:20px}h1 small{margin-right:9px}
+ .row{gap:9px 13px}#parts{width:100%;flex-basis:100%}button,a,select{font-size:13px;padding:7px 10px}.group{gap:5px}
+ .downloads span{width:100%}.downloads{gap:6px}#goto{padding:5px 0}
+ input{width:62px}footer{margin-top:20px}
+}
+#screen{background:#101e23;border:1px solid #24393d;border-radius:12px;overflow:hidden}
+#screen video{border:none;cursor:pointer;max-height:65vh;border-radius:0;object-fit:contain}
+#screen:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;background:#070c0e;border:0;border-radius:0}
+#screen:fullscreen video{width:100%;height:calc(100vh - 48px);max-height:none}
+#transport{padding:6px 12px;display:flex;align-items:center;gap:11px;border-top:1px solid var(--line)}
+#transport button{background:transparent;color:var(--paper);border:0;min-width:34px;padding:4px 5px;font-size:13px}
+#transport button:hover{color:var(--tint)}
+#transport #toggle{color:var(--tint);font-weight:650}
+#seek{min-width:45px;width:auto;flex:1;accent-color:var(--tint);cursor:pointer;padding:0;border:0;height:28px;min-height:24px}
+#elapsed{font:13px monospace;color:var(--dim)}
+@media(max-width:520px){#transport{padding:5px 6px;gap:4px}#transport button{font-size:12px;padding:4px 3px}#elapsed{font-size:11px}#screen video{max-height:none}header .group{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 34 27" fill="none" stroke="#c1f577" stroke-linecap="round" stroke-width="3.5"><path d="M3 11v5m7-11v17m7-20v23m7-17v11m7-9v7"/></svg>THERE THERE <small>四弦贝斯跟弹谱</small></div>
+<div id="bundles" class="group"></div>
+</header>
+<div class="layout">
+<aside>
+<h2>排练曲目　/　07</h2><nav aria-label="选择曲目" id="list"></nav>
+<div class="guide"><p><b>E A D G</b>　从低到高调弦，最下方是第 4 弦。数字表示品位，0 表示空弦。</p><p>绿色实心点是当前音，青色空心圈是下一音。<b>H</b> 表示击弦，<b>P</b> 表示勾弦，箭头提示滑音方向。</p><p>按原录音的节拍量化。遇到快速过门、滑音和重叠八度时，可以慢放核对。</p></div>
+</aside>
+<section>
+<div class="above"><h1 id="title"></h1><p id="info"></p></div>
+<div id="screen"><video playsinline controls preload="metadata" id="player" aria-label="分曲跟弹视频"></video>
+<div id="transport" hidden>
+ <button id="toggle" title="空格键播放或暂停">播放</button>
+ <input id="seek" type="range" aria-label="视频进度" min="0" max="1" step="0.01" value="0">
+ <span id="elapsed"></span><button id="mute">静音</button><button id="full">全屏</button>
+</div>
+</div>
+<p id="problem" role="alert" hidden></p>
+<div class="row">
+ <select id="parts" aria-label="跳到练习段落"></select>
+ <button id="goto">首音前一小节</button>
+ <div class="group"><label for="bar" class="label">小节</label><input id="bar" type="number" inputmode="numeric" min="1" step="1" value="1"><button id="jump">跳转</button><button id="four">循环 4 小节</button></div>
+</div>
+<div class="row">
+ <div class="group" id="speed"><span class="label">速度</span><button data-rate="0.5">0.5×</button><button data-rate="0.75">0.75×</button><button data-rate="0.9">0.9×</button><button data-rate="1" aria-pressed="true">原速</button></div>
+ <div class="group"><span class="label">循环</span><button id="a">起点 A</button><button id="b" disabled>终点 B</button><button id="clear" disabled>清除</button></div>
+</div>
+<p class="note" id="status" role="status"></p>
+<div id="files" class="downloads"></div>
+</section>
+</div>
+<footer><span id="foot"></span><span id="manage"></span></footer>
+</main>
+<script>
+'use strict';
+const data={"tracks":[{"index":1,"short":"安多","speed":"130","meters":"4/4","stem":"01-Anduo","first":13,"entry":22.27385,"bars":[0.12,1.966154,3.812308,5.658462,7.504615,9.350769,11.196923,13.043077,14.889231,16.735385,18.581538,20.427692,22.273846,24.12,25.966154,27.812308,29.658462,31.504615,33.350769,35.196923,37.043077,38.889231,40.735385,42.581538,44.427692,46.273846,48.12,49.966154,51.812308,53.658462,55.504615,57.350769,59.196923,61.043077,62.889231,64.735385,66.581538,68.427692,70.273846,72.12,73.966154,75.812308,77.658462,79.504615,81.350769,83.196923,85.043077,86.889231,88.735385,90.581538,92.427692,94.273846,96.12,97.966154,99.812308,101.658462,103.504615,105.350769,107.196923,109.043077,110.889231,112.735385,114.581538,116.427692,118.273846,120.12,121.966154,123.812308,125.658462,127.504615,129.350769,131.196923,133.043077,134.889231,136.735385,138.581538,140.427692,142.273846,144.12,145.966154,147.812308,149.658462,151.504615,153.350769,155.196923,157.043077,158.889231,160.735385,162.581538,164.427692,166.273846,168.12,169.966154,171.812308,173.658462,175.504615,177.350769,179.196923,181.043077,182.889231,184.735385,186.581538,188.427692,190.273846,192.12,193.966154,195.812308,197.658462,199.504615,201.350769,203.196923,205.043077,206.889231,208.735385,210.581538,212.427692,214.273846,216.12,217.966154,219.812308,221.658462,223.504615,225.350769,227.196923,229.043077,230.889231,232.735385,234.581538,236.427692,238.273846,240.12,241.966154,243.812308,245.658462,247.504615,249.350769,251.196923,253.043077,254.889231,256.735385,258.581538,260.427692,262.273846,264.12,265.966154,267.812308,269.658462,271.504615,273.350769,275.196923,277.043077,278.889231,280.735385,282.581538,284.427692,286.273846,288.12,289.966154,291.812308,293.658462,295.504615,297.350769,299.196923,301.043077,302.889231,304.735385,306.581538,308.427692,310.273846,312.12,313.966154,315.812308,317.658462,319.504615,321.350769,323.196923,325.043077,326.889231,328.735385],"sections":[[0.0,1,"预备"],[22.27385,13,"贝斯进入"],[37.04308,21,"切分节奏"],[66.58154,37,"跨弦分解"],[96.12,53,"八度跳进"],[110.88923,61,"长音滑出"],[142.27385,78,"低音过门"],[184.73538,101,"分句重入"],[199.50462,109,"连续八分音符"],[214.27385,117,"延音变化"],[260.42769,142,"滑入再现"],[289.96615,158,"高音回应"],[325.04308,177,"收尾"]],"seconds":329.84},{"index":2,"short":"Stripped","speed":"118","meters":"4/4 → 6/8 → 4/4","stem":"02-Stripped","first":5,"entry":8.25559,"bars":[0.12,2.153898,4.187797,6.221695,8.255593,10.289492,12.32339,14.357288,16.391186,18.425085,20.458983,22.492881,24.52678,26.560678,28.594576,30.628475,32.662373,34.696271,36.730169,38.764068,40.797966,42.831864,44.865763,46.899661,48.933559,50.967458,53.001356,55.035254,57.069153,59.103051,61.136949,63.170847,65.204746,67.238644,69.272542,71.306441,73.340339,75.374237,77.408136,79.442034,81.475932,83.509831,85.543729,87.577627,89.611525,91.136949,92.662373,94.187797,95.71322,97.238644,98.764068,100.289492,101.814915,103.340339,104.865763,106.391186,107.91661,109.442034,110.967458,112.492881,114.018305,115.543729,117.069153,118.594576,120.12,121.645424,123.170847,124.696271,126.221695,127.747119,129.272542,130.797966,132.32339,133.848814,135.374237,136.899661,138.425085,139.950508,141.475932,143.001356,144.52678,146.052203,147.577627,149.103051,150.628475,152.153898,153.679322,155.204746,156.730169,158.255593,159.781017,161.306441,162.831864,164.357288,165.882712,167.408136,168.933559,170.458983,171.984407,173.509831,175.035254,176.560678,178.086102,179.611525,181.136949,182.662373,184.187797,185.71322,187.238644,188.764068,190.289492,191.814915,193.340339,194.865763,196.391186,198.425085,200.458983,202.492881,204.52678,206.560678,208.594576,210.628475,212.662373,214.696271,216.730169,218.764068,220.797966,222.831864,224.865763,226.899661,228.933559,230.967458,233.001356,235.035254,237.069153,239.103051,241.136949,243.170847,245.204746,247.238644,249.272542,251.306441,253.340339,255.374237,257.408136,259.442034,261.475932,263.509831,265.543729,267.577627,269.611525,271.645424,273.679322,275.71322,277.747119,279.781017,281.814915,283.848814,285.882712,287.91661,289.950508,291.984407,294.018305,296.052203,298.086102,300.12,302.153898,304.187797,306.221695,308.255593,310.289492,312.32339,314.357288,316.391186,318.425085,320.458983,322.492881,324.52678,326.560678,328.594576],"sections":[[0.0,1,"预备"],[8.25559,5,"贝斯进入"],[40.79797,21,"动机移位"],[57.06915,29,"连续八分音符"],[73.34034,37,"低音与高音回应"],[89.61153,45,"转入 6/8"],[110.96746,59,"三拍分组"],[135.37424,75,"三音动机"],[147.57763,83,"低把位乐句"],[171.98441,99,"跨弦乐句"],[196.39119,115,"回到 4/4"],[247.23864,140,"弱起与滑音"],[322.49288,177,"空弦收尾"]],"seconds":330.04},{"index":3,"short":"Green","speed":"65 → 130 → 65","meters":"4/4 → 6/4","stem":"03-Green","first":5,"entry":14.88923,"bars":[0.12,3.812308,7.504615,11.196923,14.889231,18.581538,22.273846,25.966154,29.658462,33.350769,37.043077,40.735385,44.427692,48.12,51.812308,55.504615,59.196923,62.889231,66.581538,70.273846,73.966154,77.658462,81.350769,85.043077,88.735385,92.427692,96.12,99.812308,103.504615,107.196923,110.889231,114.581538,118.273846,121.966154,125.658462,129.350769,133.043077,136.735385,140.427692,144.12,147.812308,151.504615,155.196923,158.889231,162.581538,166.273846,169.966154,173.658462,177.350769,181.043077,184.735385,188.427692,192.12,195.812308,199.504615,203.196923,206.889231,210.581538,214.273846,217.966154,221.658462,225.350769,229.043077,232.735385,236.427692,240.12,243.812308,247.504615,251.196923,253.043077,254.889231,256.735385,258.581538,260.427692,262.273846,264.12,265.966154,267.812308,269.658462,271.504615,273.350769,275.196923,277.043077,278.889231,280.735385,282.581538,284.427692,286.273846,288.12,289.966154,291.812308,293.658462,295.504615,297.350769,299.196923,301.043077,302.889231,304.735385,306.581538,308.427692,310.273846,313.966154,317.658462,321.350769,325.043077,328.735385,332.427692,336.12,339.812308,343.504615,347.196923,350.889231,354.581538,358.273846,361.966154,365.658462,369.350769,374.889231,380.427692,385.966154,391.504615,397.043077],"sections":[[0.0,1,"预备"],[14.88923,5,"贝斯进入"],[103.50462,29,"附点与延音"],[133.04308,37,"乐句再现"],[221.65846,61,"低音过门"],[251.19692,69,"速度转为 130"],[280.73538,85,"低音重复句"],[295.50462,93,"三连音转十六分"],[310.27385,101,"速度回到 65"],[339.81231,109,"高把位滑音"],[369.35077,117,"转入 6/4"]],"seconds":397.08},{"index":4,"short":"两只老虎","speed":"84","meters":"4/4","stem":"04-Liang-Zhi-Laohu","first":9,"entry":22.97714,"bars":[0.12,2.977143,5.834286,8.691429,11.548571,14.405714,17.262857,20.12,22.977143,25.834286,28.691429,31.548571,34.405714,37.262857,40.12,42.977143,45.834286,48.691429,51.548571,54.405714,57.262857,60.12,62.977143,65.834286,68.691429,71.548571,74.405714,77.262857,80.12,82.977143,85.834286,88.691429,91.548571,94.405714,97.262857,100.12,102.977143,105.834286,108.691429,111.548571,114.405714,117.262857,120.12,122.977143,125.834286,128.691429,131.548571,134.405714,137.262857,140.12,142.977143,145.834286,148.691429,151.548571,154.405714,157.262857,160.12,162.977143,165.834286,168.691429,171.548571,174.405714,177.262857,180.12,182.977143,185.834286,188.691429,191.548571,194.405714,197.262857,200.12,202.977143,205.834286,208.691429,211.548571,214.405714,217.262857,220.12,222.977143,225.834286,228.691429,231.548571,234.405714,237.262857,240.12,242.977143,245.834286,248.691429,251.548571,254.405714,257.262857,260.12,262.977143,265.834286,268.691429,271.548571,274.405714],"sections":[[0.0,1,"预备"],[22.97714,9,"贝斯进入"],[45.83429,17,"滑音重复句"],[68.69143,25,"击勾弦乐句"],[102.97714,37,"短句与休止"],[125.83429,45,"跨弦过门"],[148.69143,53,"半音上行"],[157.26286,56,"低音再现"],[205.83429,73,"滑音与弱起"],[222.97714,79,"八度换把"],[245.83429,87,"切分与连打"],[268.69143,95,"空弦延音"]],"seconds":275.92},{"index":5,"short":"The Cry","speed":"83","meters":"4/4","stem":"05-The-Cry","first":4,"entry":11.32482,"bars":[0.12,3.011566,5.903133,8.794699,11.686265,14.577831,17.469398,20.360964,23.25253,26.144096,29.035663,31.927229,34.818795,37.710361,40.601928,43.493494,46.38506,49.276627,52.168193,55.059759,57.951325,60.842892,63.734458,66.626024,69.51759,72.409157,75.300723,78.192289,81.083855,83.975422,86.866988,89.758554,92.65012,95.541687,98.433253,101.324819,104.216386,107.107952,109.999518,112.891084,115.782651,118.674217,121.565783,124.457349,127.348916,130.240482,133.132048,136.023614,138.915181,141.806747,144.698313,147.58988,150.481446,153.373012,156.264578,159.156145,162.047711,164.939277,167.830843,170.72241,173.613976,176.505542,179.397108,182.288675,185.180241,188.071807,190.963373,193.85494,196.746506,199.638072,202.529639,205.421205,208.312771,211.204337,214.095904,216.98747,219.879036,222.770602,225.662169,228.553735,231.445301,234.336867,237.228434,240.12,243.011566,245.903133,248.794699],"sections":[[0.0,1,"预备"],[8.7947,4,"弱起进入"],[11.68627,5,"五音动机"],[34.8188,13,"断奏变化"],[57.95133,21,"连续十六分音符"],[81.08386,29,"短句与休止"],[98.43325,35,"切分过门"],[104.21639,37,"动机再现"],[127.34892,45,"延音与休止"],[147.58988,52,"弱起再现"],[196.74651,69,"低音收束"],[243.01157,85,"末尾延音"]],"seconds":248.8},{"index":6,"short":"balahood","speed":"110","meters":"4/4","stem":"06-balahood","first":13,"entry":26.30182,"bars":[0.12,2.301818,4.483636,6.665455,8.847273,11.029091,13.210909,15.392727,17.574545,19.756364,21.938182,24.12,26.301818,28.483636,30.665455,32.847273,35.029091,37.210909,39.392727,41.574545,43.756364,45.938182,48.12,50.301818,52.483636,54.665455,56.847273,59.029091,61.210909,63.392727,65.574545,67.756364,69.938182,72.12,74.301818,76.483636,78.665455,80.847273,83.029091,85.210909,87.392727,89.574545,91.756364,93.938182,96.12,98.301818,100.483636,102.665455,104.847273,107.029091,109.210909,111.392727,113.574545,115.756364,117.938182,120.12,122.301818,124.483636,126.665455,128.847273,131.029091,133.210909,135.392727,137.574545,139.756364,141.938182,144.12,146.301818,148.483636,150.665455,152.847273,155.029091,157.210909,159.392727,161.574545,163.756364,165.938182,168.12,170.301818,172.483636,174.665455,176.847273,179.029091,181.210909,183.392727,185.574545,187.756364,189.938182,192.12,194.301818,196.483636,198.665455,200.847273,203.029091,205.210909,207.392727,209.574545,211.756364,213.938182,216.12,218.301818,220.483636,222.665455,224.847273,227.029091,229.210909,231.392727,233.574545,235.756364,237.938182,240.12,242.301818,244.483636,246.665455,248.847273,251.029091,253.210909,255.392727,257.574545,259.756364,261.938182,264.12,266.301818,268.483636,270.665455,272.847273,275.029091,277.210909,279.392727,281.574545,283.756364,285.938182,288.12,290.301818,292.483636,294.665455,296.847273,299.029091,301.210909,303.392727,305.574545,307.756364,309.938182,312.12],"sections":[[0.0,1,"预备"],[26.30182,13,"贝斯进入"],[43.75636,21,"低把位滑出"],[61.21091,29,"动机再现"],[78.66545,37,"勾弦与滑音"],[96.12,45,"切分乐句"],[113.57455,53,"断句过门"],[131.02909,61,"低音延长"],[200.84727,93,"低音重入"],[218.30182,101,"主句再现"],[235.75636,109,"切分变化"],[253.21091,117,"勾弦与滑音"],[270.66545,125,"切分再现"],[288.12,133,"连续十六分音符"],[305.57455,141,"末尾延音"]],"seconds":312.12},{"index":7,"short":"TELL 1025","speed":"109","meters":"4/4","stem":"07-TELL-1025","first":26,"entry":55.16587,"bars":[0.12,2.321835,4.52367,6.725505,8.927339,11.129174,13.331009,15.532844,17.734679,19.936514,22.138349,24.340183,26.542018,28.743853,30.945688,33.147523,35.349358,37.551193,39.753028,41.954862,44.156697,46.358532,48.560367,50.762202,52.964037,55.165872,57.367706,59.569541,61.771376,63.973211,66.175046,68.376881,70.578716,72.78055,74.982385,77.18422,79.386055,81.58789,83.789725,85.99156,88.193394,90.395229,92.597064,94.798899,97.000734,99.202569,101.404404,103.606239,105.808073,108.009908,110.211743,112.413578,114.615413,116.817248,119.019083,121.220917,123.422752,125.624587,127.826422,130.028257,132.230092,134.431927,136.633761,138.835596,141.037431,143.239266,145.441101,147.642936,149.844771,152.046606,154.24844,156.450275,158.65211,160.853945,163.05578,165.257615,167.45945,169.661284,171.863119,174.064954,176.266789,178.468624,180.670459,182.872294,185.074128,187.275963,189.477798,191.679633,193.881468,196.083303,198.285138,200.486972,202.688807,204.890642,207.092477,209.294312,211.496147,213.697982,215.899817,218.101651,220.303486,222.505321,224.707156,226.908991,229.110826,231.312661,233.514495,235.71633,237.918165,240.12,242.321835,244.52367,246.725505,248.927339,251.129174,253.331009,255.532844,257.734679,259.936514,262.138349,264.340183,266.542018,268.743853,270.945688,273.147523,275.349358,277.551193,279.753028,281.954862,284.156697,286.358532,288.560367,290.762202,292.964037,295.165872,297.367706,299.569541,301.771376,303.973211,306.175046,308.376881,310.578716,312.78055,314.982385,317.18422,319.386055,321.58789,323.789725,325.99156,328.193394,330.395229,332.597064,334.798899,337.000734,339.202569,341.404404,343.606239,345.808073,348.009908,350.211743,352.413578,354.615413,356.817248,359.019083,361.220917,363.422752,365.624587,367.826422,370.028257,372.230092,374.431927,376.633761,378.835596,381.037431,383.239266,385.441101,387.642936,389.844771,392.046606,394.24844,396.450275,398.65211,400.853945,403.05578,405.257615,407.45945,409.661284,411.863119,414.064954,416.266789,418.468624],"sections":[[0.0,1,"预备"],[55.16587,26,"贝斯进入"],[72.78055,34,"整小节长音"],[90.39523,42,"附点节奏"],[108.00991,50,"短音与勾弦"],[125.62459,58,"勾弦移位"],[143.23927,66,"长音与间奏"],[178.46862,82,"四分音符推进"],[213.69798,98,"八分音符推进"],[231.31266,106,"低音长句"],[248.92734,114,"八度变化"],[292.96404,134,"附点再现"],[301.77138,138,"高音区短句"],[319.38606,146,"切分变化"],[354.61541,162,"连续十六分音符"],[372.23009,170,"长音收尾"]],"seconds":418.48}],"prefix":""};
+const el=id=>document.getElementById(id), player=el('player'), entries=data.tracks;
+const make=(t,label,cls)=>{const e=document.createElement(t);if(label)e.textContent=label;if(cls)e.className=cls;return e};
+const two=n=>String(n).padStart(2,'0');
+function stamp(t,fine=false){
+ let n=fine?Math.round(t*10):Math.floor(t)*10;
+ return two(Math.floor(n/600))+':'+two(Math.floor(n/10)%60)+(fine?'.'+n%10:'')
+}
+function link(title,href,download=false,primary=false){
+ const a=make('a',title,primary?'main':'');a.href=href;
+ if(download)a.download='';else{a.target='_blank';a.rel='noopener'}
+ return a
+}
+function url(track,ext){
+ return data.prefix?data.prefix+track.index+'.'+ext:({mp4:'videos',pdf:'pdf',gp5:'gp5',csv:'csv',musicxml:'musicxml',mid:'midi'})[ext]+'/'+track.stem+'.'+ext
+}
+const bundle=el('bundles');
+bundle.append(link('曲谱合集 PDF',data.prefix?data.prefix+'book.pdf':'pdf/Bass-Collection.pdf',false,!data.prefix));
+if(data.prefix){
+ bundle.append(link('分谱与工程 ZIP',data.prefix+'scores.zip',true),link('下载全部 ZIP',data.prefix+'all.zip',true,true));
+ el('manage').append(link('查看导入设置','/?manage=1'));
+}
+el('foot').textContent=data.prefix?'分曲原声  ·  1080p  ·  练习前可先下载保存。':'本地练习版  ·  请保留同一文件夹中的视频和谱子。';
+let current=null,A=null,B=null,rate=1,raf=0;
+player.controls=false;
+el('transport').hidden=false;
+function transport(){
+  el('toggle').textContent=player.paused?'播放':'暂停';
+  el('mute').textContent=player.muted?'开声':'静音';
+  el('full').textContent=document.fullscreenElement?'退出':'全屏';
+  const t=player.currentTime||0, end=current?.seconds||player.duration||0;
+  el('elapsed').textContent=stamp(t)+' / '+stamp(end);
+  el('seek').max=end;el('seek').value=t;
+}
+function toggle(){
+  if(player.paused)player.play().catch(()=>{});else player.pause()
+}
+el('toggle').onclick=player.onclick=toggle;
+el('mute').onclick=()=>{player.muted=!player.muted;transport()};
+el('full').onclick=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(el('screen').requestFullscreen)await el('screen').requestFullscreen();
+  else if(player.webkitEnterFullscreen)player.webkitEnterFullscreen();
+};
+document.addEventListener('fullscreenchange',transport);
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,button,a')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
+    e.preventDefault();clear();seek(Math.max(0,player.currentTime+(e.code==='ArrowLeft'?-5:5)),false)
+  }
+});
+el('seek').oninput=()=>{const t=Number(el('seek').value);if(A!==null&&(t<A||B!==null&&t>B))clear();seek(t,false)};
+for(const name of ['play','pause','volumechange','timeupdate','loadedmetadata','seeked'])player.addEventListener(name,transport);
+
+const buttons=[];
+function controls(){
+ el('a').setAttribute('aria-pressed',A!==null);el('b').setAttribute('aria-pressed',B!==null);
+ el('b').disabled=el('clear').disabled=A===null;
+ el('status').textContent=A===null?'贝斯首音在 '+stamp(current.entry,true)+'，第 '+current.first+' 小节。可按小节跳转，也可以用 A 和 B 循环任意一段。':B===null?'起点设在 '+stamp(A,true)+'，继续播放到终点后按 B。':'循环区间　'+stamp(A,true)+'  —  '+stamp(B,true);
+}
+function clear(){A=B=null;controls()}
+function seek(t,play=true){
+ if(player.readyState===0){player.addEventListener('loadedmetadata',()=>{player.currentTime=t},{once:true})}
+ else player.currentTime=Math.min(t,player.duration);
+ if(play)player.play().catch(()=>{});
+}
+function check(){
+ if(B!==null&&A!==null&&!player.seeking&&player.currentTime>=B)player.currentTime=A;
+ if(!player.paused&&!player.ended)raf=requestAnimationFrame(check)
+}
+player.addEventListener('play',()=>{cancelAnimationFrame(raf);check()});
+player.addEventListener('pause',()=>cancelAnimationFrame(raf));
+player.addEventListener('ended',()=>{if(A!==null&&B!==null)seek(A)});
+player.addEventListener('loadedmetadata',()=>{player.preservesPitch=true;player.playbackRate=rate});
+player.addEventListener('error',()=>{el('problem').textContent=data.prefix?'视频暂时无法播放，可以下载 MP4 查看。':'请先解压整个文件夹，或直接打开 videos 目录内的 MP4。';el('problem').hidden=false});
+player.addEventListener('timeupdate',()=>{
+ const t=player.currentTime;
+ if(!current)return;
+ if(document.activeElement!==el('parts'))el('parts').selectedIndex=Math.max(0,current.sections.filter(s=>s[0]<=t+.005).length-1);
+ if(document.activeElement!==el('bar')&&!el('bar').dataset.edit)el('bar').value=Math.min(current.bars.length-1,Math.max(1,current.bars.filter(v=>v<=t+.005).length))
+});
+el('bar').addEventListener('input',()=>el('bar').dataset.edit='1');
+el('bar').addEventListener('keydown',e=>{if(e.key==='Enter')el('jump').click()});
+function choose(r){
+ if(current===r)return;
+ player.pause();current=r;clear();
+ delete el('bar').dataset.edit;
+ el('problem').hidden=true;
+ el('title').replaceChildren(make('small',two(r.index)),document.createTextNode(r.short));
+ el('info').textContent=r.speed+' BPM  ·  '+r.meters+'  ·  E A D G';
+ el('bar').max=r.bars.length-1;el('bar').value=1;
+ el('parts').replaceChildren();
+ r.sections.forEach(([t,m,label],j)=>el('parts').append(new Option(stamp(t)+'　'+String(m).padStart(3,'0')+'　'+label,j)));
+ el('parts').selectedIndex=0;
+ player.src=url(r,'mp4');player.load();transport();
+ el('files').replaceChildren(make('span','本曲文件'));
+ for(const [ext,label] of [['pdf','分谱 PDF'],['mp4','视频 MP4'],['gp5','GP5'],['musicxml','MusicXML'],['mid','MIDI'],['csv','逐音表']]){
+   const u=url(r,ext)+((ext==='mp4'&&data.prefix)?'?download=1':'');
+   el('files').append(link(label,u,ext!=='pdf'))
+ }
+ buttons.forEach((x,j)=>x.setAttribute('aria-current',entries[j]===r));
+}
+entries.forEach(r=>{
+ const btn=make('button','','track');btn.append(make('span',two(r.index),'no'),make('span',r.short,'title'),make('span',stamp(r.seconds),'dur'),make('small','首音 '+stamp(r.entry,true)+'　·　'+(r.bars.length-1)+' 小节'));
+ btn.onclick=()=>{choose(r);if(window.innerWidth<=960)btn.scrollIntoView({block:'nearest',inline:'center'})};
+ el('list').append(btn);buttons.push(btn)
+});
+function jump(n,repeat=false){
+ const count=current.bars.length-1;
+ n=Math.max(1,Math.min(count,Math.round(Number(n)||1)));
+ clear();delete el('bar').dataset.edit;el('bar').value=n;
+ const t=current.bars[n-1];
+ if(repeat){A=t;B=current.bars[Math.min(n+3,count)];controls()}
+ seek(t)
+}
+el('jump').onclick=()=>jump(el('bar').value);
+el('four').onclick=()=>jump(el('bar').value,true);
+el('goto').onclick=()=>jump(current.first-1);
+el('parts').onchange=()=>{clear();delete el('bar').dataset.edit;seek(current.sections[el('parts').selectedIndex][0])};
+el('a').onclick=()=>{A=player.currentTime;B=null;controls()};
+el('b').onclick=()=>{
+ if(A===null||player.currentTime-A<.25){el('status').textContent='终点需要比起点晚至少 0.25 秒。';return}
+ B=player.currentTime;controls();seek(A)
+};
+el('clear').onclick=clear;
+for(const btn of el('speed').querySelectorAll('button'))btn.onclick=()=>{
+ rate=Number(btn.dataset.rate);player.preservesPitch=true;player.playbackRate=rate;
+ for(const s of el('speed').querySelectorAll('button'))s.setAttribute('aria-pressed',s===btn);
+};
+choose(entries[0]);
+</script>
+</body>
+</html>

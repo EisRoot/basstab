@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THERE THERE · 贝斯跟弹谱</title>
+<style>
+:root{color-scheme:dark;--base:#0b1519;--surface:#122329;--line:#2e4348;--tint:#c1f577;--blue:#6cd8cb;--paper:#edf5f2;--dim:#a0b6b7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--paper);font:15px/1.55 system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main{width:min(1460px,94%);margin:0 auto 44px}
+a,button,input,select{font:inherit;color:inherit}
+button,a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #395357;background:#101e23;border-radius:7px;cursor:pointer;padding:7px 12px;font-weight:500;font-size:14px;line-height:1.5;white-space:nowrap}
+button:hover,a:hover{color:white;background:#203237;border-color:#90acaa}
+a.main,.chosen,button[aria-pressed=true]{background:var(--tint);border-color:var(--tint);color:#0a1d19;font-weight:650}
+button:disabled{opacity:.45;pointer-events:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,nav,.row,.brand,.above,.downloads,.group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;padding:23px 0 21px;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:.9px;font-size:18px}
+svg{width:30px}
+.brand small{font-size:13px;letter-spacing:1px;color:var(--dim);font-weight:450;margin-left:5px}
+.layout{display:grid;grid-template-columns:minmax(234px,285px) minmax(0,1fr);gap:clamp(20px,3vw,50px);margin-top:24px}
+h1,h2,h3,p{margin:0}h2{font-size:14px;color:var(--dim);font-weight:500}
+.above{align-items:baseline;justify-content:space-between;margin-bottom:12px}
+h1{font-size:clamp(21px,2vw,30px);line-height:1.4}
+h1 small{font:600 15px/1.2 monospace;letter-spacing:1px;margin-right:15px;color:var(--tint)}
+#info{font:14px/1.45 monospace;color:#c6d9da;letter-spacing:.4px}
+nav{display:grid;gap:5px;margin:17px 0}
+.track{padding:12px 11px 12px 8px;text-align:left;white-space:normal;display:grid;grid-template-columns:31px 1fr 46px;gap:6px;align-items:baseline;border:1px solid transparent;justify-content:normal;background:transparent;color:var(--paper);border-radius:10px}
+.track[aria-current=true]{background:#1c302d;border-color:#466352;color:var(--tint)}
+.track .no{font:13px monospace;color:var(--dim);margin:auto;text-align:center;align-self:center}
+.track[aria-current=true] .no{color:var(--tint)}
+.track .title{font-size:16px;font-weight:650}
+.track small{grid-column:2/4;color:var(--dim);font-size:12.5px;font-weight:400}
+.track .dur{font:13px monospace;color:#acbfbe;text-align:right}
+.guide{border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--dim);line-height:1.85}
+.guide p+p{margin-top:7px}.guide b{color:var(--paper);font-weight:540}
+video{display:block;width:100%;max-height:68vh;background:#060d10;aspect-ratio:16/9;border-radius:11px;border:1px solid #24393d}
+.note{color:var(--dim);font-size:13px;margin-top:10px;min-height:22px}
+.row{margin-top:15px;justify-content:space-between;gap:10px 16px}
+.group{gap:6px;align-items:center}
+.group .label,.row>label{font-size:13px;color:var(--dim);padding-right:2px}
+select,input{border:1px solid #395357;padding:8px;background:#101e23;color:var(--paper);border-radius:7px;font-size:14px;min-height:37px;max-width:100%}
+input{width:70px;font-family:monospace;font-size:15px}
+#parts{flex:1;min-width:210px}
+#goto{border:0;color:var(--blue);padding:8px 0;background:transparent}
+.downloads{gap:8px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.downloads span{font-size:13px;color:var(--dim);margin-right:5px}
+.downloads a{font-size:13px}
+#problem{color:#ffd091}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:12px;color:var(--dim);display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer a{font-size:12px;padding:5px 8px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+ main{width:94%}.layout{display:flex;flex-direction:column;gap:16px;margin-top:15px}nav{display:flex;flex-wrap:nowrap;overflow:auto;margin:0;gap:4px;padding-bottom:4px;scrollbar-width:thin}
+ .track{display:flex;flex:none;gap:8px;padding:8px 11px;border-color:var(--line)}.track small,.track .dur,h2,.guide{display:none}.track .title{font-size:14px}
+ .above{margin-bottom:9px}.brand small{display:none}header{padding:14px 0}.row{margin-top:11px}
+}
+@media(max-width:620px){
+ header{gap:10px}.brand{font-size:15px}header a{font-size:12px;padding:5px 8px}header .group{gap:5px}
+ #info{font-size:12px}.above{gap:3px 10px}h1{font-size:20px}h1 small{margin-right:9px}
+ .row{gap:9px 13px}#parts{width:100%;flex-basis:100%}button,a,select{font-size:13px;padding:7px 10px}.group{gap:5px}
+ .downloads span{width:100%}.downloads{gap:6px}#goto{padding:5px 0}
+ input{width:62px}footer{margin-top:20px}
+}
+#screen{background:#101e23;border:1px solid #24393d;border-radius:12px;overflow:hidden}
+#screen video{border:none;cursor:pointer;max-height:65vh;border-radius:0;object-fit:contain}
+#screen:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;background:#070c0e;border:0;border-radius:0}
+#screen:fullscreen video{width:100%;height:calc(100vh - 48px);max-height:none}
+#transport{padding:6px 12px;display:flex;align-items:center;gap:11px;border-top:1px solid var(--line)}
+#transport button{background:transparent;color:var(--paper);border:0;min-width:34px;padding:4px 5px;font-size:13px}
+#transport button:hover{color:var(--tint)}
+#transport #toggle{color:var(--tint);font-weight:650}
+#seek{min-width:45px;width:auto;flex:1;accent-color:var(--tint);cursor:pointer;padding:0;border:0;height:28px;min-height:24px}
+#elapsed{font:13px monospace;color:var(--dim)}
+@media(max-width:520px){#transport{padding:5px 6px;gap:4px}#transport button{font-size:12px;padding:4px 3px}#elapsed{font-size:11px}#screen video{max-height:none}header .group{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 34 27" fill="none" stroke="#c1f577" stroke-linecap="round" stroke-width="3.5"><path d="M3 11v5m7-11v17m7-20v23m7-17v11m7-9v7"/></svg>THERE THERE <small>四弦贝斯跟弹谱</small></div>
+<div id="bundles" class="group"></div>
+</header>
+<div class="layout">
+<aside>
+<h2>排练曲目　/　07</h2><nav aria-label="选择曲目" id="list"></nav>
+<div class="guide"><p><b>E A D G</b>　从低到高调弦，最下方是第 4 弦。数字表示品位，0 表示空弦。</p><p>绿色实心点是当前音，青色空心圈是下一音。<b>H</b> 表示击弦，<b>P</b> 表示勾弦，箭头提示滑音方向。</p><p>按原录音的节拍量化。遇到快速过门、滑音和重叠八度时，可以慢放核对。</p></div>
+</aside>
+<section>
+<div class="above"><h1 id="title"></h1><p id="info"></p></div>
+<div id="screen"><video playsinline controls preload="metadata" id="player" aria-label="分曲跟弹视频"></video>
+<div id="transport" hidden>
+ <button id="toggle" title="空格键播放或暂停">播放</button>
+ <input id="seek" type="range" aria-label="视频进度" min="0" max="1" step="0.01" value="0">
+ <span id="elapsed"></span><button id="mute">静音</button><button id="full">全屏</button>
+</div>
+</div>
+<p id="problem" role="alert" hidden></p>
+<div class="row">
+ <select id="parts" aria-label="跳到练习段落"></select>
+ <button id="goto">首音前一小节</button>
+ <div class="group"><label for="bar" class="label">小节</label><input id="bar" type="number" inputmode="numeric" min="1" step="1" value="1"><button id="jump">跳转</button><button id="four">循环 4 小节</button></div>
+</div>
+<div class="row">
+ <div class="group" id="speed"><span class="label">速度</span><button data-rate="0.5">0.5×</button><button data-rate="0.75">0.75×</button><button data-rate="0.9">0.9×</button><button data-rate="1" aria-pressed="true">原速</button></div>
+ <div class="group"><span class="label">循环</span><button id="a">起点 A</button><button id="b" disabled>终点 B</button><button id="clear" disabled>清除</button></div>
+</div>
+<p class="note" id="status" role="status"></p>
+<div id="files" class="downloads"></div>
+</section>
+</div>
+<footer><span id="foot"></span><span id="manage"></span></footer>
+</main>
+<script>
+'use strict';
+const data=/*SET_DATA*/null;
+const el=id=>document.getElementById(id), player=el('player'), entries=data.tracks;
+const make=(t,label,cls)=>{const e=document.createElement(t);if(label)e.textContent=label;if(cls)e.className=cls;return e};
+const two=n=>String(n).padStart(2,'0');
+function stamp(t,fine=false){
+ let n=fine?Math.round(t*10):Math.floor(t)*10;
+ return two(Math.floor(n/600))+':'+two(Math.floor(n/10)%60)+(fine?'.'+n%10:'')
+}
+function link(title,href,download=false,primary=false){
+ const a=make('a',title,primary?'main':'');a.href=href;
+ if(download)a.download='';else{a.target='_blank';a.rel='noopener'}
+ return a
+}
+function url(track,ext){
+ return data.prefix?data.prefix+track.index+'.'+ext:({mp4:'videos',pdf:'pdf',gp5:'gp5',csv:'csv',musicxml:'musicxml',mid:'midi'})[ext]+'/'+track.stem+'.'+ext
+}
+const bundle=el('bundles');
+bundle.append(link('曲谱合集 PDF',data.prefix?data.prefix+'book.pdf':'pdf/Bass-Collection.pdf',false,!data.prefix));
+if(data.prefix){
+ bundle.append(link('分谱与工程 ZIP',data.prefix+'scores.zip',true),link('下载全部 ZIP',data.prefix+'all.zip',true,true));
+ el('manage').append(link('查看导入设置','/?manage=1'));
+}
+el('foot').textContent=data.prefix?'分曲原声  ·  1080p  ·  练习前可先下载保存。':'本地练习版  ·  请保留同一文件夹中的视频和谱子。';
+let current=null,A=null,B=null,rate=1,raf=0;
+player.controls=false;
+el('transport').hidden=false;
+function transport(){
+  el('toggle').textContent=player.paused?'播放':'暂停';
+  el('mute').textContent=player.muted?'开声':'静音';
+  el('full').textContent=document.fullscreenElement?'退出':'全屏';
+  const t=player.currentTime||0, end=current?.seconds||player.duration||0;
+  el('elapsed').textContent=stamp(t)+' / '+stamp(end);
+  el('seek').max=end;el('seek').value=t;
+}
+function toggle(){
+  if(player.paused)player.play().catch(()=>{});else player.pause()
+}
+el('toggle').onclick=player.onclick=toggle;
+el('mute').onclick=()=>{player.muted=!player.muted;transport()};
+el('full').onclick=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(el('screen').requestFullscreen)await el('screen').requestFullscreen();
+  else if(player.webkitEnterFullscreen)player.webkitEnterFullscreen();
+};
+document.addEventListener('fullscreenchange',transport);
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,button,a')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
+    e.preventDefault();clear();seek(Math.max(0,player.currentTime+(e.code==='ArrowLeft'?-5:5)),false)
+  }
+});
+el('seek').oninput=()=>{const t=Number(el('seek').value);if(A!==null&&(t<A||B!==null&&t>B))clear();seek(t,false)};
+for(const name of ['play','pause','volumechange','timeupdate','loadedmetadata','seeked'])player.addEventListener(name,transport);
+
+const buttons=[];
+function controls(){
+ el('a').setAttribute('aria-pressed',A!==null);el('b').setAttribute('aria-pressed',B!==null);
+ el('b').disabled=el('clear').disabled=A===null;
+ el('status').textContent=A===null?'贝斯首音在 '+stamp(current.entry,true)+'，第 '+current.first+' 小节。可按小节跳转，也可以用 A 和 B 循环任意一段。':B===null?'起点设在 '+stamp(A,true)+'，继续播放到终点后按 B。':'循环区间　'+stamp(A,true)+'  —  '+stamp(B,true);
+}
+function clear(){A=B=null;controls()}
+function seek(t,play=true){
+ if(player.readyState===0){player.addEventListener('loadedmetadata',()=>{player.currentTime=t},{once:true})}
+ else player.currentTime=Math.min(t,player.duration);
+ if(play)player.play().catch(()=>{});
+}
+function check(){
+ if(B!==null&&A!==null&&!player.seeking&&player.currentTime>=B)player.currentTime=A;
+ if(!player.paused&&!player.ended)raf=requestAnimationFrame(check)
+}
+player.addEventListener('play',()=>{cancelAnimationFrame(raf);check()});
+player.addEventListener('pause',()=>cancelAnimationFrame(raf));
+player.addEventListener('ended',()=>{if(A!==null&&B!==null)seek(A)});
+player.addEventListener('loadedmetadata',()=>{player.preservesPitch=true;player.playbackRate=rate});
+player.addEventListener('error',()=>{el('problem').textContent=data.prefix?'视频暂时无法播放，可以下载 MP4 查看。':'请先解压整个文件夹，或直接打开 videos 目录内的 MP4。';el('problem').hidden=false});
+player.addEventListener('timeupdate',()=>{
+ const t=player.currentTime;
+ if(!current)return;
+ if(document.activeElement!==el('parts'))el('parts').selectedIndex=Math.max(0,current.sections.filter(s=>s[0]<=t+.005).length-1);
+ if(document.activeElement!==el('bar')&&!el('bar').dataset.edit)el('bar').value=Math.min(current.bars.length-1,Math.max(1,current.bars.filter(v=>v<=t+.005).length))
+});
+el('bar').addEventListener('input',()=>el('bar').dataset.edit='1');
+el('bar').addEventListener('keydown',e=>{if(e.key==='Enter')el('jump').click()});
+function choose(r){
+ if(current===r)return;
+ player.pause();current=r;clear();
+ delete el('bar').dataset.edit;
+ el('problem').hidden=true;
+ el('title').replaceChildren(make('small',two(r.index)),document.createTextNode(r.short));
+ el('info').textContent=r.speed+' BPM  ·  '+r.meters+'  ·  E A D G';
+ el('bar').max=r.bars.length-1;el('bar').value=1;
+ el('parts').replaceChildren();
+ r.sections.forEach(([t,m,label],j)=>el('parts').append(new Option(stamp(t)+'　'+String(m).padStart(3,'0')+'　'+label,j)));
+ el('parts').selectedIndex=0;
+ player.src=url(r,'mp4');player.load();transport();
+ el('files').replaceChildren(make('span','本曲文件'));
+ for(const [ext,label] of [['pdf','分谱 PDF'],['mp4','视频 MP4'],['gp5','GP5'],['musicxml','MusicXML'],['mid','MIDI'],['csv','逐音表']]){
+   const u=url(r,ext)+((ext==='mp4'&&data.prefix)?'?download=1':'');
+   el('files').append(link(label,u,ext!=='pdf'))
+ }
+ buttons.forEach((x,j)=>x.setAttribute('aria-current',entries[j]===r));
+}
+entries.forEach(r=>{
+ const btn=make('button','','track');btn.append(make('span',two(r.index),'no'),make('span',r.short,'title'),make('span',stamp(r.seconds),'dur'),make('small','首音 '+stamp(r.entry,true)+'　·　'+(r.bars.length-1)+' 小节'));
+ btn.onclick=()=>{choose(r);if(window.innerWidth<=960)btn.scrollIntoView({block:'nearest',inline:'center'})};
+ el('list').append(btn);buttons.push(btn)
+});
+function jump(n,repeat=false){
+ const count=current.bars.length-1;
+ n=Math.max(1,Math.min(count,Math.round(Number(n)||1)));
+ clear();delete el('bar').dataset.edit;el('bar').value=n;
+ const t=current.bars[n-1];
+ if(repeat){A=t;B=current.bars[Math.min(n+3,count)];controls()}
+ seek(t)
+}
+el('jump').onclick=()=>jump(el('bar').value);
+el('four').onclick=()=>jump(el('bar').value,true);
+el('goto').onclick=()=>jump(current.first-1);
+el('parts').onchange=()=>{clear();delete el('bar').dataset.edit;seek(current.sections[el('parts').selectedIndex][0])};
+el('a').onclick=()=>{A=player.currentTime;B=null;controls()};
+el('b').onclick=()=>{
+ if(A===null||player.currentTime-A<.25){el('status').textContent='终点需要比起点晚至少 0.25 秒。';return}
+ B=player.currentTime;controls();seek(A)
+};
+el('clear').onclick=clear;
+for(const btn of el('speed').querySelectorAll('button'))btn.onclick=()=>{
+ rate=Number(btn.dataset.rate);player.preservesPitch=true;player.playbackRate=rate;
+ for(const s of el('speed').querySelectorAll('button'))s.setAttribute('aria-pressed',s===btn);
+};
+choose(entries[0]);
+</script>
+</body>
+</html>
