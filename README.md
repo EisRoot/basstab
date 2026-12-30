@@ -4,13 +4,13 @@
 
 克隆后直接用浏览器打开 `output/Play-Bass.html`。七首视频、谱子和播放器已包含在仓库中，跟弹无需安装 Python。制谱脚本另需原始录音、模型和工作区数据。
 
-[完整离线包](https://github.com/EisRoot/basstab/releases/download/v1.0.0/Bass-Set.zip) · [单曲谱与可编辑文件](https://github.com/EisRoot/basstab/releases/download/v1.0.0/Bass-Scores.zip) · [合订谱 PDF](output/pdf/Bass-Collection.pdf)
+[完整离线包](https://github.com/EisRoot/basstab/archive/refs/tags/v1.0.0.zip) · [单曲谱与可编辑文件](https://github.com/EisRoot/basstab/raw/main/output/Bass-Scores.zip) · [合订谱 PDF](output/pdf/Bass-Collection.pdf)
 
 ## 七首四弦校订版
 
 在工作区打开 `output/pdf/Bass-Collection.pdf` 即可查看 28 页的 A4 五线谱与四线谱。目录按曲名跳转，分段书签带视频时间。七首各自的 PDF、GP5、MusicXML、MIDI 和逐音表也可通过上面的分谱压缩包下载。
 
-要跟弹，可直接使用练习页，或将完整离线包 `Bass-Set.zip` 完整解压，打开其中的 `Play-Bass.html`。选择曲目，点「首音前一小节」听预备拍。输入小节号后可跳转或循环 4 小节。自选片段用起点 A、终点 B。播放器使用相对路径，离线使用时请保留解压后的目录结构。
+要跟弹，可直接使用练习页，或解压完整离线包，打开其中的 `output/Play-Bass.html`。选择曲目，点「首音前一小节」听预备拍。输入小节号后可跳转或循环 4 小节。自选片段用起点 A、终点 B。播放器使用相对路径，离线使用时请保留解压后的目录结构。
 
 四弦从低到高调为 E1、A1、D2、G2，E1 至 B1 全部在第 4 弦。谱面以十六分音符为主量化，保留附点、三连音、弱起和跨小节延音。七首使用各自的拍号与速度图，分曲视频保留原声，第一拍在视频 0.120 秒。可编辑文件从第 1 小节第 1 拍开始。录音中的低音延响、八度叠加和快速重复音有听辨误差，详见压缩包内的使用说明。
 
